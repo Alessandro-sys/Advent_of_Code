@@ -3,12 +3,14 @@
 
 #define LIST_LEN (sizeof(LIST)/sizeof(int))
 
+/* defines a structure. id is the number, count is the number of occurences */
 typedef struct{
   int id;
   int count;
 } Entry;
 
 
+/* searches for the index of a given number inside the array of occurrences. If it finds the number it returns the index. Else it returns -1 */
 int findIndex(int num, Entry l[], int currPlace){
   for(int j = 0; j < currPlace; j++){
     if(num == l[j].id){
@@ -18,7 +20,7 @@ int findIndex(int num, Entry l[], int currPlace){
   return -1;
 }
 
-
+/* Searches for the top 3 most common items, fills the winner matrix, where 0 is the most common, 1 is the second most common and 2 is the third most common */
 void fillWinner(int pl[], Entry listapp[], int currPlace){
   int first = 0;
   int second = 0;
