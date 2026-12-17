@@ -1,14 +1,17 @@
 #include <stdio.h>
 #include "aoc_1.h"
 
-#define list_len sizeof(LIST)/sizeof(int)
+#define LIST_LEN (sizeof(LIST)/sizeof(int))
 
-int currPlace = 0;
+typedef struct{
+  int id;
+  int count;
+} Entry;
 
 
-int checkNum(int num, int l[999][2]){
+int findIndex(int num, Entry l[], int currPlace){
   for(int j = 0; j < currPlace; j++){
-    if(num == l[j][0]){
+    if(num == l[j].id){
       return j;
     }
   }
@@ -16,56 +19,57 @@ int checkNum(int num, int l[999][2]){
 }
 
 
-void fillWinner(int pl[], int listapp[999][2]){
+void fillWinner(int pl[], Entry listapp[], int currPlace){
   int first = 0;
   int second = 0;
   int third = 0;
 
   for(int i = 0; i < currPlace; i++){
-  int c = listapp[i][1];
-  if (c > first) {
-      third = second;  pl[2] = pl[1];
-      second = first;  pl[1] = pl[0];
-      first = c;       pl[0] = i;
-  } else if (c > second) {
-      third = second;  pl[2] = pl[1];
-      second = c;      pl[1] = i;
-  } else if (c > third) {
-      third = c;       pl[2] = i;
+    int c = listapp[i].count;
+    if (c > first) {
+        third = second;  pl[2] = pl[1];
+        second = first;  pl[1] = pl[0];
+        first = c;       pl[0] = i;
+    } else if (c > second) {
+        third = second;  pl[2] = pl[1];
+        second = c;      pl[1] = i;
+    } else if (c > third) {
+        third = c;       pl[2] = i;
+    }
   }
-}
 }
 
 int main(void){
-  int listApp[list_len][2];
+  Entry listApp[LIST_LEN];
+  int n = 0;
 
-  for(int i = 0; i < list_len; i++){
-    int place = checkNum(LIST[i], listApp);
+  for(int i = 0; i < LIST_LEN; i++){
+    int place = findIndex(LIST[i], listApp, n);
     if (place != -1){
-      listApp[place][1]++;
+      listApp[place].count ++;
     } else {
-      listApp[currPlace][0] = LIST[i];
-      listApp[currPlace][1] = 1;
-      currPlace++;
+      listApp[n].id = LIST[i];
+      listApp[n].count = 1;
+      n++;
     }
   }
 
-  // for(int i = 0; i < currPlace; i++){
-  //   printf("{%d, %d}\n", listApp[i][0], listApp[i][1]);
-  // }
-
   int winnerPlaces[3] = {-1,-1,-1};
 
-  fillWinner(winnerPlaces, listApp);
+  fillWinner(winnerPlaces, listApp, n);
 
-  printf("First place - position: %d, number %d, count %d\n", winnerPlaces[0], listApp[winnerPlaces[0]][0], listApp[winnerPlaces[0]][1]);
-  printf("Second place - position: %d, number %d, count %d\n", winnerPlaces[1], listApp[winnerPlaces[1]][0], listApp[winnerPlaces[1]][1]);
-  printf("Third place - position: %d, number %d, count %d\n", winnerPlaces[2], listApp[winnerPlaces[2]][0], listApp[winnerPlaces[2]][1]);
+  for (int k = 0; k < 3; k++){
+    printf("%d place - position: %d, number %d, count %d\n", 
+      k+1,
+      winnerPlaces[k], 
+      listApp[winnerPlaces[k]].id, 
+      listApp[winnerPlaces[k]].count);
+  }
 
 
-  long long prod = (long long)listApp[winnerPlaces[0]][0]
-               * listApp[winnerPlaces[1]][0]
-               * listApp[winnerPlaces[2]][0];
+  long long prod = (long long)listApp[winnerPlaces[0]].id
+               * listApp[winnerPlaces[1]].id
+               * listApp[winnerPlaces[2]].id;
 
   printf("The product is: %lld\n", prod);
 
