@@ -1,0 +1,9 @@
+# Ignora tutto...
+*
+# ...tranne le cartelle (per poterci entrare), i sorgenti C e questo file
+!*/
+!*.c
+!*.h
+!.gitignore
+# Bundle di debug di macOS
+*.dSYM/
